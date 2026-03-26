@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyah Lusiyanti - Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #FAFAF8;
+            --bg-secondary: #F0EFEB;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --accent: #2D2D2D;
+            --border: #E0E0DC;
+            --highlight: #FF4D00;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 15px;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        header {
+            padding: 60px 0 40px;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 48px;
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .tagline {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 12px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            margin-top: 8px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 100px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 56px;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 32px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.6s forwards;
+        }
+
+        .hero-text p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            max-width: 480px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+
+        .hero-meta {
+            margin-top: 40px;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .meta-label {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .meta-value {
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .hero-visual {
+            height: 500px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.2s forwards;
+        }
+
+        .visual-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 49px, var(--border) 49px, var(--border) 50px),
+                repeating-linear-gradient(90deg, transparent, transparent 49px, var(--border) 49px, var(--border) 50px);
+        }
+
+        .visual-accent {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            width: 120px;
+            height: 120px;
+            background: var(--highlight);
+            mix-blend-mode: multiply;
+        }
+
+        .visual-stats {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .visual-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .visual-stat-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 40px;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .visual-stat-label {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Awards badge */
+        .award-badge {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            background: var(--text-primary);
+            color: white;
+            padding: 12px 16px;
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            max-width: 180px;
+            line-height: 1.5;
+        }
+
+        /* Work Experience Section */
+        .section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 36px;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+        }
+
+        .experience-item {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 60px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-item:hover {
+            transform: translateX(8px);
+        }
+
+        .experience-date {
+            font-size: 13px;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            padding-top: 4px;
+            line-height: 1.8;
+        }
+
+        .experience-org {
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .experience-content h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .experience-role {
+            font-size: 14px;
+            color: var(--highlight);
+            margin-bottom: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .experience-description {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .experience-bullets {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .experience-bullets li {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .experience-bullets li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--highlight);
+            font-size: 12px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tech-tag {
+            padding: 6px 14px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .tech-tag:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Awards Section */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+        }
+
+        .award-card {
+            border: 1px solid var(--border);
+            padding: 32px;
+            background: white;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .award-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        }
+
+        .award-card::before {
+            content: '★';
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            color: var(--highlight);
+            font-size: 18px;
+        }
+
+        .award-year {
+            font-size: 12px;
+            color: var(--highlight);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .award-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .award-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            background: white;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--highlight);
+            transition: left 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            left: 0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .project-image {
+            height: 220px;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-image-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(0,0,0,0.02) 20px, rgba(0,0,0,0.02) 21px);
+        }
+
+        .project-icon {
+            font-size: 48px;
+            position: relative;
+            z-index: 1;
+            opacity: 0.4;
+        }
+
+        .project-content {
+            padding: 32px;
+        }
+
+        .project-content h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .project-description {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .project-link::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-link::after {
+            transform: translateX(4px);
+        }
+
+        /* Skills section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .skill-group h4 {
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .skill-item {
+            font-size: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skill-item::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: var(--highlight);
+            flex-shrink: 0;
+        }
+
+        /* Education */
+        .education-block {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 60px;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .education-year {
+            font-size: 13px;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+        }
+
+        .education-content h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .education-school {
+            font-size: 14px;
+            color: var(--highlight);
+            margin-bottom: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        .education-thesis {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 60px 0;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .footer-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 32px;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 14px;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-links a:hover {
+            transform: translateX(8px);
+        }
+
+        .contact-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .contact-item {
+            margin-bottom: 16px;
+        }
+
+        .footer-note {
+            grid-column: 1 / -1;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 24px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .hero-text h2 {
+                font-size: 38px;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+
+            .experience-item,
+            .education-block {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .projects-grid,
+            .awards-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>Dyah Lusiyanti</h1>
+                    <p class="tagline">Computer Specialist · Full-Stack Developer · Statistician</p>
+                </div>
+                <nav>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <h2>Building data-driven solutions for government & society</h2>
+                        <p>Full-stack developer and statistician at BPS-Statistics Kalimantan Selatan, specializing in web applications, LLM integration, and digital transformation for public statistical services.</p>
+                        
+                        <div class="hero-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Location</span>
+                                <span class="meta-value">Banjarbaru, Indonesia</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Organization</span>
+                                <span class="meta-value">BPS Kalimantan Selatan</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">TOEFL iBT</span>
+                                <span class="meta-value">87 — Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-visual">
+                        <div class="visual-grid"></div>
+                        <div class="visual-stats">
+                            <div class="visual-stat">
+                                <span class="visual-stat-num">10+</span>
+                                <span class="visual-stat-label">Years Experience</span>
+                            </div>
+                            <div class="visual-stat">
+                                <span class="visual-stat-num">6+</span>
+                                <span class="visual-stat-label">Projects Shipped</span>
+                            </div>
+                            <div class="visual-stat">
+                                <span class="visual-stat-num">2×</span>
+                                <span class="visual-stat-label">Best Employee</span>
+                            </div>
+                        </div>
+                        <div class="award-badge">★ Best Public Service Officer — May 2025</div>
+                        <div class="visual-accent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Work Experience</h2>
+                    <p class="section-subtitle">Professional journey and key contributions</p>
+                </div>
+
+                <div class="experience-list">
+                    <div class="experience-item reveal">
+                        <div class="experience-date">
+                            Jul 2024 — Present
+                            <div class="experience-org">BPS Kalimantan Selatan</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Computer Specialist</h3>
+                            <p class="experience-role">BPS-Statistics Kalimantan Selatan Province · Banjarbaru</p>
+                            <ul class="experience-bullets">
+                                <li>Led the Integrated Statistical Services (PST), managing public statistical service delivery for accessibility and efficiency.</li>
+                                <li>Developed a public complaint management website with structured workflows and escalation procedures.</li>
+                                <li>Developed and maintained landing pages for official events, improving information dissemination.</li>
+                                <li>Led ISO 9001:2015 Quality Management System implementation across the province.</li>
+                                <li>Served as statistical advisor for sectoral statistics, providing capacity building to local government agencies.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">LLM Integration</span>
+                                <span class="tech-tag">Google Apps Script</span>
+                                <span class="tech-tag">ISO 9001</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-item reveal">
+                        <div class="experience-date">
+                            Oct 2023 — Jun 2024
+                            <div class="experience-org">BPS Balangan</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Computer Specialist</h3>
+                            <p class="experience-role">BPS-Statistics Balangan Regency · Balangan</p>
+                            <ul class="experience-bullets">
+                                <li>Developed application to support sectoral statistics guidance and streamline coordination with regional stakeholders.</li>
+                                <li>Built and maintained census monitoring system using spreadsheets for real-time progress tracking.</li>
+                                <li>Led data entry and processing team for the Agricultural Census (ST2023), ensuring accuracy and timely completion.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Spreadsheet Automation</span>
+                                <span class="tech-tag">Google Apps Script</span>
+                                <span class="tech-tag">Data Processing</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="experience-item reveal">
+                        <div class="experience-date">
+                            Dec 2014 — Oct 2023
+                            <div class="experience-org">BPS Balangan</div>
+                        </div>
+                        <div class="experience-content">
+                            <h3>Statistician</h3>
+                            <p class="experience-role">BPS-Statistics Balangan Regency · Balangan</p>
+                            <ul class="experience-bullets">
+                                <li>Developed applications for financial management and procurement processes, streamlining reporting and workflows.</li>
+                                <li>Managed statistical surveys and censuses, ensuring compliance with national methodologies.</li>
+                                <li>Served as instructor and resource person for various national surveys and censuses.</li>
+                                <li>Developed and maintained national web-based image and infographic repository for BPS-Statistics Indonesia.</li>
+                                <li>Coordinated with local government agencies to improve sectoral statistical data quality.</li>
+                            </ul>
+                            <div class="tech-stack">
+                                <span class="tech-tag">PHP</span>
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">HTML/CSS</span>
+                                <span class="tech-tag">Statistical Analysis</span>
+                                <span class="tech-tag">Data Visualization</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="section" id="education">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Education</h2>
+                    <p class="section-subtitle">Academic background and research</p>
+                </div>
+
+                <div class="education-block reveal">
+                    <div class="education-year">2010 — 2014</div>
+                    <div class="education-content">
+                        <h3>Bachelor of Applied Science in Statistical Computation</h3>
+                        <p class="education-school">Sekolah Tinggi Ilmu Statistik (STIS) / Institute of Statistics · Jakarta, Indonesia</p>
+                        <p class="education-thesis">Thesis: Infographic Generation Application System for BPS-Statistics Data Visualization</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Selected Projects</h2>
+                    <p class="section-subtitle">Technical implementations and solutions</p>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-card reveal">
+                        <div class="project-image">
+                            <div class="project-image-grid"></div>
+                            <span class="project-icon">🤖</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Crash-TOEFL</h3>
+                            <p class="project-description">
+                                AI-powered TOEFL preparation web app utilizing Large Language Models to generate adaptive practice questions and simulate TOEFL test scenarios.
+                            </p>
+                            <a href="https://crash-toefl.vercel.app" target="_blank" class="project-link">crash-toefl.vercel.app</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-image">
+                            <div class="project-image-grid"></div>
+                            <span class="project-icon">📊</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Konreg Kasulampua Info Center</h3>
+                            <p class="project-description">
+                                Comprehensive information hub centralizing schedules, materials, and communication for the Kasulampua Regional PDRB Consultation activities.
+                            </p>
+                            <a href="https://info.kasulampua.id" target="_blank" class="project-link">info.kasulampua.id</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-image">
+                            <div class="project-image-grid"></div>
+                            <span class="project-icon">🎤</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Seminar Landing Page</h3>
+                            <p class="project-description">
+                                Responsive web landing page for BPS-Statistics Kalimantan Selatan Province seminars, featuring schedules, speaker details, downloadable materials, and participant registration.
+                            </p>
+                            <a href="https://kalsel.web.bps.go.id/seminar" target="_blank" class="project-link">kalsel.web.bps.go.id/seminar</a>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-image">
+                            <div class="project-image-grid"></div>
+                            <span class="project-icon">🔍</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>TrackAML Dashboard</h3>
+                            <p class="project-description">
+                                AI-driven analytics dashboard for Anti Money Laundering detection. Qualified for the TrackAML Hackathon ideathon qualification round.
+                            </p>
+                            <span class="project-link">Hackathon Project</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-image">
+                            <div class="project-image-grid"></div>
+                            <span class="project-icon">📋</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>Public Complaint Management</h3>
+                            <p class="project-description">
+                                Structured complaint management website for BPS-Statistics Kalimantan Selatan Province with established escalation procedures and workflows.
+                            </p>
+                            <span class="project-link">BPS Kalsel</span>
+                        </div>
+                    </div>
+
+                    <div class="project-card reveal">
+                        <div class="project-image">
+                            <div class="project-image-grid"></div>
+                            <span class="project-icon">🗂️</span>
+                        </div>
+                        <div class="project-content">
+                            <h3>National Infographic Repository</h3>
+                            <p class="project-description">
+                                National web-based image and infographic repository for BPS-Statistics Indonesia to improve accessibility and publication management nationwide.
+                            </p>
+                            <span class="project-link">BPS Indonesia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Awards -->
+        <section class="section" id="awards">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Awards & Honors</h2>
+                    <p class="section-subtitle">Recognition for performance and dedication</p>
+                </div>
+
+                <div class="awards-grid">
+                    <div class="award-card reveal">
+                        <p class="award-year">May 2025</p>
+                        <h3 class="award-title">Best Public Service Officer</h3>
+                        <p class="award-desc">Acknowledged for outstanding service delivery and client satisfaction in Integrated Statistical Services (PST), BPS-Statistics Kalimantan Selatan Province.</p>
+                    </div>
+
+                    <div class="award-card reveal">
+                        <p class="award-year">2023</p>
+                        <h3 class="award-title">Insan Statistik Teladan — Best Employee</h3>
+                        <p class="award-desc">Recognized for exemplary performance and dedication in statistical services and operations at BPS-Statistics Balangan Regency.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2 class="section-title">Skills & Expertise</h2>
+                    <p class="section-subtitle">Technical capabilities and areas of interest</p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group reveal">
+                        <h4>Technical</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">Full-stack Web Development</span>
+                            <span class="skill-item">LLM Integration & Prompt Engineering</span>
+                            <span class="skill-item">Database Management</span>
+                            <span class="skill-item">Google Apps Script</span>
+                            <span class="skill-item">Spreadsheet Automation</span>
+                            <span class="skill-item">UI/UX Design</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <h4>Programming</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">PHP</span>
+                            <span class="skill-item">JavaScript</span>
+                            <span class="skill-item">SQL</span>
+                            <span class="skill-item">HTML / CSS</span>
+                            <span class="skill-item">MySQL</span>
+                            <span class="skill-item">PostgreSQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group reveal">
+                        <h4>Interests</h4>
+                        <div class="skill-list">
+                            <span class="skill-item">Technology Innovation</span>
+                            <span class="skill-item">Data-Driven Policy</span>
+                            <span class="skill-item">Open Data Initiatives</span>
+                            <span class="skill-item">Digital Transformation in Government</span>
+                            <span class="skill-item">Hackathons</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h2 class="footer-title">Let's connect</h2>
+                    <p class="footer-text">
+                        Interested in collaboration, data solutions, or discussing technology for government and public services? Feel free to reach out.
+                    </p>
+                </div>
+                <div>
+                    <div class="contact-item">
+                        <p class="contact-label">Email</p>
+                        <a href="mailto:dyah.lusiyanti@bps.go.id" style="color:var(--text-primary);text-decoration:none;font-size:14px;display:inline-block;transition:transform 0.3s ease;" onmouseover="this.style.transform='translateX(8px)'" onmouseout="this.style.transform=''">dyah.lusiyanti@bps.go.id</a>
+                    </div>
+                    <div class="contact-item">
+                        <p class="contact-label">Phone</p>
+                        <a href="tel:082154033345" style="color:var(--text-primary);text-decoration:none;font-size:14px;display:inline-block;transition:transform 0.3s ease;" onmouseover="this.style.transform='translateX(8px)'" onmouseout="this.style.transform=''">082154033345</a>
+                    </div>
+                    <div class="contact-item">
+                        <p class="contact-label">Project</p>
+                        <a href="https://crash-toefl.vercel.app" target="_blank" style="color:var(--text-primary);text-decoration:none;font-size:14px;display:inline-block;transition:transform 0.3s ease;" onmouseover="this.style.transform='translateX(8px)'" onmouseout="this.style.transform=''">crash-toefl.vercel.app →</a>
+                    </div>
+                    <div class="contact-item">
+                        <p class="contact-label">Nationality</p>
+                        <span style="font-size:14px;">Indonesian</span>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    <span>© 2025 Dyah Lusiyanti</span>
+                    <span>SST — STIS Jakarta, 2014</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        reveals.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
